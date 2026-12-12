@@ -1,0 +1,103 @@
+/* صفحة الحجوزات — تعيد استخدام متغيرات وأصناف MIWAN الحالية */
+
+/* أربعة عناصر في شريط التنقل (الرئيسية · الخريطة · راوي · الحجوزات) */
+.device-frame .bottom-nav { grid-template-columns: repeat(4, 1fr); }
+.device-frame .bottom-nav button span { text-align: center; line-height: 1.15; }
+@container (max-width: 400px) {
+  .bottom-nav button { font-size: 14px; }
+}
+
+.bookings-page .location-card.bk-selected { outline: 3px solid var(--green); outline-offset: 2px; }
+.bookings-page .location-card { width: 100%; }
+.bk-selection-hint { margin: 7px 0 0; font-size: 15px; line-height: 1.6; color: var(--brown); }
+
+.bk-section { padding: 18px 0 8px; scroll-margin-top: 12px; }
+.bk-section h2, .bk-itinerary h2 { margin: 5px 0 10px; font-size: 28px; line-height: 1.2; font-weight: 700; }
+.bk-section p { font-weight: 400; }
+
+/* قائمة محطات الرحلة */
+.bk-itinerary { margin-top: 20px; padding: 20px 18px; border-radius: 22px; background: var(--sand); }
+.bk-itinerary-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bk-itinerary-head h2 { margin-bottom: 0; }
+.bk-route-list { display: grid; gap: 9px; margin: 14px 0 0; padding: 0; list-style: none; }
+.bk-route-list li { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 11px 12px; border-radius: 15px; background: rgba(255,255,255,.68); }
+.bk-route-number { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--green); color: white; font-weight: 700; }
+.bk-route-name { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.bk-route-name small { color: var(--brown); font-size: 13px; }
+.bk-route-name strong { color: var(--ink); font-size: 16px; }
+.bk-route-list li button { flex: none; border: 0; border-radius: 99px; padding: 7px 11px; background: rgba(180,72,63,.1); color: #a33e35; font: inherit; font-size: 13px; cursor: pointer; }
+.bk-empty { margin: 12px 0 0; color: var(--brown); font-size: 15px; line-height: 1.7; }
+
+/* النموذج */
+.bk-form, .bk-confirm, .bk-model { padding: 22px 18px; border-radius: 22px; background: #fffaf3; box-shadow: 0 8px 22px rgba(88,60,42,.09); }
+.bk-form { display: grid; gap: 14px; }
+.bk-form-head { display: flex; align-items: center; gap: 10px; }
+.bk-form-head > svg { color: var(--pink); flex: none; }
+.bk-form-head h2 { margin: 0; }
+.bk-field { display: grid; gap: 6px; min-width: 0; }
+.bk-field > span { font-size: 17px; font-weight: 700; color: var(--brown); }
+.bk-field input, .bk-field select, .bk-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid rgba(121,86,63,.18);
+  border-radius: 15px;
+  background: var(--ivory);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 400;
+}
+.bk-field textarea { padding: 11px 13px; resize: vertical; line-height: 1.6; }
+.bk-field [aria-invalid="true"] { border-color: #b4483f; background: #fff1ee; }
+.bk-field em { color: #b4483f; font-size: 14px; font-style: normal; font-weight: 400; }
+.bk-ltr { text-align: right; }
+.bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+textarea, select { font: inherit; }
+.bk-field input:focus-visible, .bk-field select:focus-visible, .bk-field textarea:focus-visible { outline: 3px solid rgba(8,124,114,.35); outline-offset: 2px; }
+.bk-selected-summary { margin: 0; padding: 12px 13px; border: 1px solid rgba(121,86,63,.14); border-radius: 15px; background: var(--ivory); color: var(--ink); font-size: 16px; line-height: 1.7; }
+
+.bk-stepper { display: inline-flex; align-items: center; gap: 14px; align-self: start; padding: 5px; border: 1px solid rgba(121,86,63,.18); border-radius: 99px; background: var(--ivory); }
+.bk-stepper button { width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--green); color: white; cursor: pointer; }
+.bk-stepper button:disabled { background: rgba(121,86,63,.25); cursor: default; }
+.bk-stepper strong { min-width: 30px; text-align: center; font-size: 22px; }
+
+.bk-services { display: grid; gap: 9px; }
+.bk-check { display: flex; align-items: center; gap: 10px; padding: 12px 13px; border-radius: 15px; background: rgba(8,124,114,.08); color: var(--green); font-size: 16px; font-weight: 700; cursor: pointer; }
+.bk-check input { width: 22px; height: 22px; flex: none; accent-color: var(--green); }
+
+.bk-summary { padding: 20px 18px; border-radius: 20px; background: var(--green); color: white; }
+.bk-summary .eyebrow { color: #b9e7e3; }
+.bk-summary dl, .bk-confirm dl { margin: 10px 0 0; display: grid; gap: 8px; }
+.bk-summary dl > div, .bk-confirm dl > div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.bk-summary dt, .bk-confirm dt { font-size: 15px; font-weight: 300; opacity: .9; }
+.bk-summary dd, .bk-confirm dd { margin: 0; font-size: 16px; font-weight: 700; text-align: end; }
+.bk-summary .bk-total { border: 0; padding-top: 4px; }
+.bk-summary .bk-total dd { font-size: 24px; }
+.bk-summary p { margin: 10px 0 0; font-size: 14px; line-height: 1.6; opacity: .88; }
+
+.bk-alert { display: flex; align-items: center; gap: 7px; padding: 10px 12px; border-radius: 12px; background: #fff1ee; color: #b4483f; font-size: 15px; font-weight: 700; }
+.bk-submit { min-height: 52px; border: 0; border-radius: 99px; background: var(--brown); color: white; font-size: 19px; font-weight: 700; cursor: pointer; }
+.bk-submit:active { transform: scale(.98); }
+
+/* التأكيد التوضيحي */
+.bk-confirm { background: var(--sand); }
+.bk-confirm > svg { color: var(--green); }
+.bk-confirm p { margin: 0 0 6px; font-size: 17px; line-height: 1.75; }
+.bk-confirm dl > div { border-color: rgba(121,86,63,.2); }
+.bk-confirm dt, .bk-confirm dd { color: var(--ink); }
+.bk-confirm button { margin-top: 16px; height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--green); color: white; font-size: 16px; font-weight: 700; cursor: pointer; }
+
+/* ملخص الأسعار المقترحة */
+.bk-model { background: var(--sand); box-shadow: none; }
+.bk-model p { font-size: 16px; line-height: 1.75; margin: 0 0 12px; }
+.bk-model ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.bk-model li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.6); font-size: 15px; }
+.bk-model li b { color: var(--green); text-align: end; font-weight: 700; }
+
+@media (max-width: 420px) {
+  .bk-row { grid-template-columns: 1fr; }
+  .bk-summary dl > div, .bk-confirm dl > div { align-items: flex-start; }
+  .bk-route-list li { gap: 8px; }
+}
